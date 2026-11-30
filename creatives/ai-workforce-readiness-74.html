@@ -6,11 +6,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1080px;background:var(--bg);overflow:hidden}
 .c{position:relative;width:1080px;height:1080px;background:var(--bg);color:var(--text);font-family:Geist}
-.topo{position:absolute;right:-420px;top:-300px;width:1100px;height:720px;opacity:.45}
-.topo path{fill:none;stroke:rgba(19,37,93,.22);stroke-width:1.4}
-.topo path.major{stroke:rgba(19,37,93,.36);stroke-width:1.7}
-.topo path.cta{stroke:rgba(255,87,34,.45)}
-.fade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 15% 40%,var(--bg) 0%,var(--bg) 35%,transparent 78%)}
+.topo{position:absolute;right:-60px;top:-60px;width:760px;height:760px;opacity:.22;-webkit-mask-image:radial-gradient(circle at 100% 0%,#000 0%,#000 24%,transparent 60%);mask-image:radial-gradient(circle at 100% 0%,#000 0%,#000 24%,transparent 60%)}
 .top{position:absolute;left:72px;right:72px;top:72px;display:flex;justify-content:space-between;align-items:center}
 .eb{display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono";font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--text)}
 .eb .br{color:var(--muted)}
@@ -38,14 +34,7 @@ h1 em{font-style:normal;color:var(--cta)}
 .band .src{position:absolute;left:72px;right:72px;bottom:40px;font-family:"JetBrains Mono";font-size:13.5px;line-height:1.55;letter-spacing:.4px;color:#A5A5AD;display:flex;gap:12px}
 .band .src b{font-weight:500;color:#fff;letter-spacing:1.5px}
 </style></head><body><div class="c">
-<svg class="topo" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g>
-<path class="cta" d="M 380 280 Q 460 260 520 300 Q 540 360 480 390 Q 400 400 360 360 Q 340 310 380 280 Z"/>
-<path d="M 330 220 Q 450 190 570 240 Q 610 310 560 390 Q 460 440 360 420 Q 280 360 300 280 Z"/>
-<path class="major" d="M 260 160 Q 440 120 620 180 Q 690 280 620 410 Q 460 480 290 450 Q 200 370 220 260 Z"/>
-<path d="M 180 100 Q 420 60 670 120 Q 770 250 690 410 Q 480 520 250 480 Q 110 380 140 220 Z"/>
-<path d="M 100 30 Q 390 0 730 70 Q 860 220 770 440 Q 510 580 200 520 Q 20 390 60 190 Z"/>
-<path class="major" opacity=".55" d="M 0 -40 Q 360 -70 810 10 Q 970 190 870 480 Q 560 650 130 580 Q -80 430 -30 160 Z"/></g></svg>
-<div class="fade"></div>
+<img class="topo" src="contour-red-cedar-navy.svg" alt="">
 <div class="top"><svg width="188" height="35" viewBox="0 0 161 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M148.164 22.0002L148.137 2.80322H150.702V22.0002H148.164ZM157.506 22.0002V15.0882L160.044 14.2782V22.0002H157.506ZM157.506 15.0882C157.506 13.8642 157.362 12.9372 157.074 12.3072C156.786 11.6592 156.39 11.2092 155.886 10.9572C155.4 10.7052 154.842 10.5702 154.212 10.5522C153.096 10.5522 152.232 10.9392 151.62 11.7132C151.008 12.4872 150.702 13.5762 150.702 14.9802H149.622C149.622 13.5582 149.829 12.3432 150.243 11.3352C150.657 10.3092 151.251 9.52622 152.025 8.98622C152.817 8.44622 153.753 8.17622 154.833 8.17622C156.471 8.17622 157.749 8.68022 158.667 9.68822C159.603 10.6782 160.062 12.2082 160.044 14.2782L157.506 15.0882Z" fill="#020109"/>
 <path d="M142.985 22.3241C141.635 22.3241 140.591 21.9821 139.853 21.2981C139.115 20.5961 138.746 19.5971 138.746 18.3011V4.28809H141.311V17.9231C141.311 18.5891 141.473 19.1021 141.797 19.4621C142.139 19.8041 142.625 19.9751 143.255 19.9751C143.435 19.9751 143.633 19.9391 143.849 19.8671C144.065 19.7951 144.326 19.6511 144.632 19.4351L145.604 21.4331C145.136 21.7391 144.686 21.9641 144.254 22.1081C143.84 22.2521 143.417 22.3241 142.985 22.3241ZM136.451 10.7141V8.50009H145.145V10.7141H136.451Z" fill="#020109"/>
