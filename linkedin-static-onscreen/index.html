@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnScreen LinkedIn Post</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg-dark: #020109; --cta: #FF5722; --lime: #C7F252;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-dark); }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg-dark); color: #fff; font-family: var(--body); display: flex; flex-direction: column; padding: 84px 88px 80px; }
+  .topo { position: absolute; inset: 0; background: url("contour-white.svg") no-repeat; background-size: 1500px; background-position: 250px 140px; opacity: 0.34;
+    -webkit-mask-image: radial-gradient(ellipse 48% 30% at 86% 64%, #000 10%, transparent 85%); mask-image: radial-gradient(ellipse 48% 30% at 86% 64%, #000 10%, transparent 85%); }
+  .post > *:not(.topo) { position: relative; z-index: 1; }
+  .logo { height: 34px; display: block; align-self: flex-start; }
+  h1 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 100px; line-height: 0.98; letter-spacing: -3px; margin-top: 170px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--cta); }
+  .sub { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+  .sub div { border-top: 1px solid rgba(255,255,255,0.16); padding-top: 24px; }
+  .sub .n { font-family: var(--mono); font-size: 18px; letter-spacing: 1.6px; color: var(--lime); display: block; margin-bottom: 16px; }
+  .sub p { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 48; font-size: 34px; line-height: 1.12; letter-spacing: -0.5px; }
+  .foot { margin-top: 56px; font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<section class="post" id="post">
+  <div class="topo"></div>
+  <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
+  <h1>Your engineers are busy building. Who’s interviewing <em>your next 100 candidates?</em></h1>
+  <div class="sub">
+    <div><span class="n">01</span><p>Always-on AI technical interviews</p></div>
+    <div><span class="n">02</span><p>Identity verification</p></div>
+    <div><span class="n">03</span><p>Evidence-backed evaluation</p></div>
+  </div>
+  <div class="foot"><span>HackerEarth OnScreen</span><span>hackerearth.com</span></div>
+</section>
+</body>
+</html>
