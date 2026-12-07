@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Responsibility Post</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg: #FBF9F3; --text: #020109; --text-muted: #545459; --accent: #13255D; --cta: #FF5722;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--body); display: flex; flex-direction: column; padding: 84px 88px 80px; }
+  .topo { position: absolute; inset: 0; background: url("contour-navy.svg") no-repeat; background-size: 1500px; background-position: 330px -520px; opacity: 0.42;
+    -webkit-mask-image: radial-gradient(ellipse 55% 38% at 100% 10%, #000 15%, transparent 85%); mask-image: radial-gradient(ellipse 55% 38% at 100% 10%, #000 15%, transparent 85%); }
+  .post > *:not(.topo) { position: relative; z-index: 1; }
+  .logo { height: 34px; display: block; align-self: flex-start; }
+  h1 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 88px; line-height: 1.0; letter-spacing: -2.4px; margin-top: 190px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--cta); }
+  .copy { margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(2,1,9,0.12); display: flex; flex-direction: column; gap: 24px; max-width: 904px; }
+  .copy p { font-size: 31px; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
+  .copy p strong { color: var(--text); font-weight: 500; }
+  .foot { margin-top: auto; font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: rgba(2,1,9,0.45); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<section class="post" id="post">
+  <div class="topo"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <h1>AI can do more of the work. But <em>who takes responsibility for the result?</em></h1>
+  <div class="copy">
+    <p>AI can write, analyse, summarise and solve problems faster than ever. <strong>But speed doesn’t guarantee accuracy.</strong></p>
+    <p>Someone still needs to understand the task, question the output and decide whether the final result is good enough&nbsp;to&nbsp;trust.</p>
+  </div>
+  <div class="foot"><span>hackerearth.com</span></div>
+</section>
+</body>
+</html>
