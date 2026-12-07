@@ -2,26 +2,28 @@
 @font-face{font-family:Bricolage;src:url("file:///home/user/ashintheclouds/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf");font-weight:200 800;}
 @font-face{font-family:Geist;src:url("file:///home/user/ashintheclouds/Geist-Regular.ttf");font-weight:400;}
 @font-face{font-family:Geist;src:url("file:///home/user/ashintheclouds/Geist-Medium.ttf");font-weight:500;}
-:root{--text:#020109;--navy:#13255D;--cta:#FF5722;}
+:root{--text:#020109;--muted:#545459;--navy:#13255D;--cta:#FF5722;}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1080px;background:#6a9a4a;overflow:hidden}
-.c{position:relative;width:1080px;height:1080px;background:#6a9a4a url("bg-green-glow-square.jpg") center/cover;color:var(--text);font-family:Geist}
-.c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:380px;background:linear-gradient(180deg,rgba(10,40,20,0),rgba(8,30,16,.55))}
-.c>*{position:absolute;z-index:1}
-.logo{left:72px;top:72px}
-h1{left:72px;top:150px;width:860px;font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:66px;line-height:1.02;letter-spacing:-1.9px}
+.c{width:1080px;height:1080px;background:#6a9a4a url("bg-green-glow-square.jpg") center/cover;color:var(--text);font-family:Geist;display:flex;align-items:center;justify-content:center}
+.box{width:952px;background:#fff;border-radius:28px;padding:56px 60px 48px;box-shadow:0 24px 70px rgba(10,40,20,.22)}
+h1{margin-top:40px;font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:60px;line-height:1.02;letter-spacing:-1.7px}
 h1 em{font-style:normal;color:var(--cta)}
-.n{left:52px;top:326px;font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:340px;line-height:.8;letter-spacing:-14px;color:var(--navy);white-space:nowrap}
-.n .p{font-weight:400;opacity:.55;margin-right:-6px}
-.n .u{font-size:.5em;font-weight:400;opacity:.55;letter-spacing:0;margin-left:8px}
-.glass{right:72px;top:604px;width:470px;padding:26px 30px;border-radius:20px;background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:28px;line-height:1.28;color:var(--text);box-shadow:0 12px 40px rgba(10,40,20,.12)}
-.bottom{left:72px;right:72px;bottom:118px;color:#fff}
-.bottom .b{font-size:32px;line-height:1.28;color:rgba(255,255,255,.85)}
-.bottom .cl{margin-top:16px;font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:50px;line-height:1.04;letter-spacing:-1.3px}
-.src{left:72px;right:72px;bottom:56px;font-size:18px;color:rgba(255,255,255,.75)}
-.src b{font-weight:500;color:#fff}
-</style></head><body><div class="c">
-<div class="logo"><svg width="188" height="35" viewBox="0 0 161 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+.stat{position:relative;margin-top:44px;padding-top:34px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:end}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgba(2,1,9,.18)}
+.marks{position:absolute;top:-5px;left:0;right:0;height:11px;display:flex;justify-content:space-between}
+.marks span{width:1px;height:11px;background:rgba(2,1,9,.28)}.marks span:first-child{background:var(--cta);width:2px}
+.n{font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:190px;line-height:.78;letter-spacing:-7px;color:var(--navy);white-space:nowrap}
+.n .p,.n .u{font-weight:400;color:#8A8A90}
+.n .p{margin-right:-2px}
+.n .u{font-size:.55em;letter-spacing:0;margin-left:6px}
+.stat p{font-size:28px;line-height:1.28;white-space:nowrap;padding-bottom:2px}
+.body{margin-top:44px;padding-top:30px;border-top:1px dashed rgba(2,1,9,.16);font-size:30px;line-height:1.28;color:var(--muted)}
+.cl{margin-top:12px;font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:46px;line-height:1.04;letter-spacing:-1.2px}
+.src{margin-top:40px;font-size:18px;color:var(--muted)}
+.src b{font-weight:500;color:var(--text)}
+</style></head><body><div class="c"><div class="box">
+<svg width="172" height="32" viewBox="0 0 161 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M148.164 22.0002L148.137 2.80322H150.702V22.0002H148.164ZM157.506 22.0002V15.0882L160.044 14.2782V22.0002H157.506ZM157.506 15.0882C157.506 13.8642 157.362 12.9372 157.074 12.3072C156.786 11.6592 156.39 11.2092 155.886 10.9572C155.4 10.7052 154.842 10.5702 154.212 10.5522C153.096 10.5522 152.232 10.9392 151.62 11.7132C151.008 12.4872 150.702 13.5762 150.702 14.9802H149.622C149.622 13.5582 149.829 12.3432 150.243 11.3352C150.657 10.3092 151.251 9.52622 152.025 8.98622C152.817 8.44622 153.753 8.17622 154.833 8.17622C156.471 8.17622 157.749 8.68022 158.667 9.68822C159.603 10.6782 160.062 12.2082 160.044 14.2782L157.506 15.0882Z" fill="#020109"/>
 <path d="M142.985 22.3241C141.635 22.3241 140.591 21.9821 139.853 21.2981C139.115 20.5961 138.746 19.5971 138.746 18.3011V4.28809H141.311V17.9231C141.311 18.5891 141.473 19.1021 141.797 19.4621C142.139 19.8041 142.625 19.9751 143.255 19.9751C143.435 19.9751 143.633 19.9391 143.849 19.8671C144.065 19.7951 144.326 19.6511 144.632 19.4351L145.604 21.4331C145.136 21.7391 144.686 21.9641 144.254 22.1081C143.84 22.2521 143.417 22.3241 142.985 22.3241ZM136.451 10.7141V8.50009H145.145V10.7141H136.451Z" fill="#020109"/>
 <path d="M129.927 14.7373C129.927 13.2793 130.206 12.0913 130.764 11.1733C131.322 10.2553 132.042 9.57129 132.924 9.12129C133.806 8.67129 134.733 8.44629 135.705 8.44629V10.8763C134.895 10.8763 134.121 11.0023 133.383 11.2543C132.663 11.4883 132.069 11.8843 131.601 12.4423C131.151 12.9823 130.926 13.7203 130.926 14.6563L129.927 14.7373ZM128.361 22.0003V8.50029H130.926V22.0003H128.361Z" fill="#020109"/>
@@ -41,10 +43,10 @@ h1 em{font-style:normal;color:var(--cta)}
 </clipPath>
 </defs>
 </svg>
-</div>
+
 <h1>AI skills are no longer limited<br>to <em>AI jobs.</em></h1>
-<div class="n"><span class="p">+</span>65<span class="u">%</span></div>
-<div class="glass">Growth in the share of job postings requiring AI literacy over the past 12 months.</div>
-<div class="bottom"><p class="b">AI literacy is increasingly relevant across roles and industries.</p><p class="cl">The skill is spreading beyond the job title.</p></div>
-<div class="src"><b>Source:</b> LinkedIn — 2026 Workforce Data</div>
-</div></body></html>
+<div class="stat"><div class="marks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="n"><span class="p">+</span>65<span class="u">%</span></div><p>Growth in the share of job<br>postings requiring AI literacy<br>over the past 12 months.</p></div>
+<p class="body">AI literacy is increasingly relevant<br>across roles and industries.</p>
+<p class="cl">The skill is spreading beyond the job title.</p>
+<p class="src"><b>Source:</b> LinkedIn — 2026 Workforce Data</p>
+</div></div></body></html>
