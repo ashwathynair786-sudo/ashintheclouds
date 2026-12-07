@@ -9,21 +9,15 @@ html,body{width:1080px;height:1080px;background:var(--bg);overflow:hidden}
 .c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85))}
 .c>*{position:absolute;z-index:1}
 .logo{left:72px;top:64px}
-.hero{left:72px;right:72px;top:146px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end}
-.n{font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:230px;line-height:.78;letter-spacing:-9px;white-space:nowrap}
+.text{left:72px;right:72px;top:150px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end}
+.n{font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:220px;line-height:.78;letter-spacing:-9px;white-space:nowrap}
 .n .u{font-size:.55em;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:0;margin-left:6px}
-h1{font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:44px;line-height:1.06;letter-spacing:-1.1px;padding-bottom:2px}
+h1{font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 96;font-size:44px;line-height:1.06;letter-spacing:-1.1px}
 h1 em{font-style:normal;color:var(--cta)}
-.body{left:72px;right:72px;top:366px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);font-size:32px;line-height:1.24;color:rgba(255,255,255,.72)}
-.lbl{left:72px;right:72px;top:494px;font-size:32px;font-weight:500;letter-spacing:-.3px}
-.items{left:72px;right:72px;top:556px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.it{position:relative;padding-top:22px}
-.it .marks{position:absolute;top:0;left:0;right:0;height:9px;display:flex;justify-content:space-between}
-.it .marks span{width:1px;height:9px;background:rgba(255,255,255,.3)}.it .marks span:first-child{background:var(--lime);width:2px}
-.it::before{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:rgba(255,255,255,.2)}
-.it .idx{position:absolute;top:20px;right:0;font-size:18px;color:rgba(255,255,255,.45)}
-.it p{font-size:26px;color:rgba(255,255,255,.7)}
-.it b{display:block;font-family:Bricolage;font-weight:500;font-variation-settings:"opsz" 72;font-size:44px;letter-spacing:-1.2px;line-height:1.05}
+.body{margin-top:52px;font-size:32px;line-height:1.3;color:rgba(255,255,255,.7)}
+.body b{display:block;margin-top:18px;font-weight:500;color:#fff}
+.items{margin-top:14px;display:flex;gap:40px;font-size:32px;font-weight:500;color:var(--lime)}
 .src{left:72px;right:72px;bottom:44px;font-size:18px;color:var(--muted)}
 .src b{font-weight:500;color:#fff}
 </style></head><body><div class="c">
@@ -48,9 +42,10 @@ h1 em{font-style:normal;color:var(--cta)}
 </defs>
 </svg>
 </div>
+<div class="text">
 <div class="hero"><div class="n">40<span class="u">%</span></div><h1>of workers’ core skills are <em>expected to change</em> by 2032.</h1></div>
-<p class="body">The skills that make teams effective today may not be enough for tomorrow.</p>
-<p class="lbl">Organisations need to rethink:</p>
-<div class="items"><div class="it"><div class="marks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="idx">01</span><p>What to</p><b>hire.</b></div><div class="it"><div class="marks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="idx">02</span><p>What to</p><b>develop.</b></div><div class="it"><div class="marks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="idx">03</span><p>What to</p><b>evaluate.</b></div></div>
+<p class="body">The skills that make teams effective today may not be enough for tomorrow.<b>Organisations need to rethink:</b></p>
+<div class="items"><span>What to hire.</span><span>What to develop.</span><span>What to evaluate.</span></div>
+</div>
 <div class="src"><b>Source:</b> World Economic Forum — Future of Jobs Report 2027</div>
 </div></body></html>
