@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessments Instagram Carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg: #FBF9F3; --bg-dark: #020109; --text: #020109; --text-muted: #545459; --accent: #13255D; --cta: #FF5722; --lime: #C7F252;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d6ce; font-family: var(--body); color: var(--text); padding: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  body.export { padding: 0; gap: 0; background: var(--bg); }
+  @page { size: 1080px 1350px; margin: 0; }
+  @media print { body { padding: 0; gap: 0; } .slide { break-after: page; } }
+
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; padding: 84px 88px 76px; }
+  .slide.dark { background: var(--bg-dark); color: #fff; }
+  .slide > * { position: relative; z-index: 1; }
+  .topo { position: absolute !important; z-index: 0 !important; inset: 0; background: url("contour-navy.svg") no-repeat; background-size: 1800px; opacity: 0.3; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 26%); mask-image: linear-gradient(to bottom, #000 0%, transparent 26%); }
+  .dark .topo { background-image: url("contour-white.svg"); opacity: 0.2; }
+  .topo.full { -webkit-mask-image: radial-gradient(ellipse 62% 34% at 40% 50%, transparent 20%, #000 100%); mask-image: radial-gradient(ellipse 62% 34% at 40% 50%, transparent 20%, #000 100%); }
+
+  .logo { height: 34px; display: block; align-self: flex-start; }
+  h1, h2 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; color: inherit; text-wrap: balance; }
+  h1 { font-size: 96px; line-height: 1.0; letter-spacing: -2.8px; }
+  h2 { font-size: 64px; line-height: 1.03; letter-spacing: -1.8px; }
+  h1 em, h2 em { font-style: normal; color: var(--cta); }
+  .body { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; max-width: 880px; }
+  .body p { font-size: 28px; line-height: 1.42; color: var(--text-muted); text-wrap: pretty; }
+  .body p strong { color: var(--text); font-weight: 500; }
+  .dark .body p { color: rgba(255,255,255,0.7); }
+  .dark .body p strong { color: #fff; }
+
+  .num { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 120px; line-height: 0.8; letter-spacing: -4px; color: var(--cta); display: block; margin: 64px 0 32px; }
+
+  .shot { position: absolute; z-index: 1; border-radius: 20px; overflow: hidden; border: 1px solid rgba(2,1,9,0.14); box-shadow: 0 30px 70px -20px rgba(2,1,9,0.35), 0 8px 20px -8px rgba(2,1,9,0.2); background: #111; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .shot.on-dark { border-color: rgba(255,255,255,0.14); box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8); }
+
+  .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: rgba(2,1,9,0.45); }
+  .dark .bottom { color: rgba(255,255,255,0.5); }
+  .arr { width: 52px; height: 52px; border-radius: 100px; display: grid; place-items: center; background: var(--cta); color: #fff; font-size: 24px; letter-spacing: 0; }
+  .center { margin: auto 0; }
+  .center .body { margin-top: 44px; }
+  .center .body p { font-size: 32px; }
+</style>
+</head>
+<body>
+
+<!-- 01 · Cover (dark) -->
+<section class="slide dark" id="s1">
+  <div class="topo full" style="background-position:-300px -300px;"></div>
+  <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
+  <div class="center">
+    <h1>A high assessment score doesn’t always tell <em>the whole story.</em></h1>
+    <div class="body">
+      <p>A candidate may know the right concepts and perform well on a test, but can they apply that knowledge when faced with an actual problem?</p>
+      <p><strong>That’s an important distinction hiring teams need to consider.</strong></p>
+    </div>
+  </div>
+  <div class="bottom"><span>01 / 05</span><span class="arr">→</span></div>
+</section>
+
+<!-- 02 · cream -->
+<section class="slide" id="s2">
+  <div class="topo" style="background-position:-300px -500px;"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <span class="num">01</span>
+  <h2>Look beyond theoretical knowledge.</h2>
+  <div class="body">
+    <p><strong>Knowing a programming concept is one thing. Applying it to solve a problem is another.</strong></p>
+    <p>Give candidates opportunities to demonstrate how they use their technical knowledge, approach challenges and work towards a solution.</p>
+  </div>
+  <div class="shot" style="left:88px; top:740px; width:904px; height:430px;"><img src="img-ai-skills.webp" alt="" style="object-position: left 8%;"></div>
+  <div class="bottom" style="position:absolute; left:88px; right:88px; bottom:76px;"><span>02 / 05</span><span class="arr">→</span></div>
+</section>
+
+<!-- 03 · cream -->
+<section class="slide" id="s3">
+  <div class="topo" style="background-position:-700px -300px;"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <span class="num">02</span>
+  <h2>Make assessments relevant to the role.</h2>
+  <div class="body">
+    <p><strong>A backend developer and a data engineer don’t solve the same problems.</strong></p>
+    <p>Their assessments should reflect the technologies, responsibilities and practical skills expected in their respective roles.</p>
+  </div>
+  <div class="shot" style="left:88px; top:740px; width:904px; height:430px;"><img src="img-realwork.webp" alt="" style="object-position: left 6%;"></div>
+  <div class="bottom" style="position:absolute; left:88px; right:88px; bottom:76px;"><span>03 / 05</span><span class="arr">→</span></div>
+</section>
+
+<!-- 04 · dark -->
+<section class="slide dark" id="s4">
+  <div class="topo" style="background-position:-400px -600px;"></div>
+  <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
+  <span class="num">03</span>
+  <h2>Understand how candidates approach problems.</h2>
+  <div class="body">
+    <p><strong>The final answer matters, but so does the thinking behind it.</strong></p>
+    <p>Look for logical problem-solving, the ability to handle different scenarios and attention to detail when working through a task.</p>
+  </div>
+  <div class="shot on-dark" style="left:88px; top:740px; width:904px; height:430px;"><img src="img-main.webp" alt="" style="object-position: right 30%;"></div>
+  <div class="bottom" style="position:absolute; left:88px; right:88px; bottom:76px;"><span>04 / 05</span><span class="arr">→</span></div>
+</section>
+
+<!-- 05 · closing (cream) -->
+<section class="slide" id="s5">
+  <div class="topo full" style="background-position:-600px -200px;"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <div class="center">
+    <h1>A meaningful assessment measures skills that translate into <em>meaningful work.</em></h1>
+  </div>
+  <div class="bottom"><span>05 / 05</span><span>hackerearth.com</span></div>
+</section>
+
+</body>
+</html>
