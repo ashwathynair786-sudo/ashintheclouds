@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong Hire Post</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg-dark: #020109; --cta: #FF5722; --lime: #C7F252;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-dark); }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg-dark); color: #fff; font-family: var(--body); display: flex; flex-direction: column; padding: 84px 88px 76px; }
+  .photo { position: absolute; left: 0; bottom: 0; width: 1080px; height: 700px; background: url("office-scene.jpg") center 30% / cover no-repeat; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #020109 0%, rgba(2,1,9,0.6) 14%, rgba(2,1,9,0) 34%, rgba(2,1,9,0) 62%, rgba(2,1,9,0.9) 84%, #020109 94%); }
+  .post > *:not(.photo) { position: relative; z-index: 1; }
+  .logo { height: 34px; display: block; align-self: flex-start; }
+
+  h1 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 70px; line-height: 1.02; letter-spacing: -1.8px; margin-top: 40px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--cta); }
+
+  .label { font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: #A5A5AD; margin-top: 40px; }
+  .grid { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 1px solid rgba(255,255,255,0.14); }
+  .grid div { display: flex; align-items: baseline; gap: 20px; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .grid .n { font-family: var(--mono); font-size: 18px; letter-spacing: 1.5px; color: var(--lime); }
+  .grid p { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 48; font-size: 32px; line-height: 1.1; letter-spacing: -0.4px; }
+
+  .close { margin-top: 40px; font-size: 28px; line-height: 1.4; color: rgba(255,255,255,0.72); text-wrap: balance; }
+  .close strong { color: #fff; font-weight: 500; }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 17px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .foot img { height: 26px; display: block; }
+</style>
+</head>
+<body>
+<section class="post" id="post">
+  <div class="photo"></div>
+  <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
+  <h1>The impact of a wrong technical hire goes beyond <em>recruitment costs.</em></h1>
+  <p class="label">It can affect</p>
+  <div class="grid">
+    <div><span class="n">01</span><p>Engineering productivity</p></div>
+    <div><span class="n">02</span><p>Project delivery timelines</p></div>
+    <div><span class="n">03</span><p>Team capacity</p></div>
+    <div><span class="n">04</span><p>Business priorities</p></div>
+  </div>
+  <p class="close">The right hiring decision starts with a clear understanding of <strong>role-specific skills.</strong></p>
+  <div class="foot"><span>Building Better Technical Hiring Decisions</span><span>hackerearth.com</span></div>
+</section>
+</body>
+</html>
