@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills Intelligence Carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg: #FBF9F3; --bg-dark: #020109; --text: #020109; --text-muted: #545459; --accent: #13255D; --cta: #FF5722;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d6ce; font-family: var(--body); color: var(--text); padding: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  body.export { padding: 0; gap: 0; background: var(--bg); }
+  @page { size: 1080px 1350px; margin: 0; }
+  @media print { body { padding: 0; gap: 0; } .slide { break-after: page; } }
+
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; padding: 84px 88px 76px; }
+  .slide.dark { background: var(--bg-dark); color: #fff; }
+  .topo { position: absolute; inset: 0; background-repeat: no-repeat; pointer-events: none; z-index: 0; }
+  .slide:not(.dark) .topo { background-image: url("contour-navy.svg"); opacity: 0.42; }
+  .slide.dark .topo { background-image: url("contour-white.svg"); opacity: 0.36; }
+  .slide > *:not(.topo) { position: relative; z-index: 1; }
+
+  .logo { height: 34px; display: block; align-self: flex-start; }
+  h1, h2 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; color: inherit; text-wrap: balance; }
+  h1 { font-size: 112px; line-height: 0.98; letter-spacing: -3.2px; margin: auto 0; }
+  h2 { font-size: 84px; line-height: 1.02; letter-spacing: -2.2px; margin: auto 0; }
+  h1 em, h2 em { font-style: normal; color: var(--cta); }
+  .lead { font-size: 32px; line-height: 1.4; color: var(--text-muted); margin-top: 40px; max-width: 820px; text-wrap: balance; }
+  .dark .lead { color: rgba(255,255,255,0.7); }
+
+  .bottom { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: rgba(2,1,9,0.45); }
+  .dark .bottom { color: rgba(255,255,255,0.45); }
+  .arr { width: 52px; height: 52px; border-radius: 100px; display: grid; place-items: center; background: var(--cta); color: #fff; font-size: 24px; letter-spacing: 0; }
+
+  /* closing slide */
+  .end-wrap { margin: auto 0; }
+  .end-logo { height: 64px; display: block; }
+  .end h2 { margin: 56px 0 0; }
+</style>
+</head>
+<body>
+
+<!-- 01 · dark -->
+<section class="slide dark" id="s1">
+  <div class="topo" style="background-size:1700px; background-position:218px 184px; -webkit-mask-image:radial-gradient(ellipse 55% 36% at 92% 74%, #000 15%, transparent 82%); mask-image:radial-gradient(ellipse 55% 36% at 92% 74%, #000 15%, transparent 82%);"></div>
+  <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
+  <h1>Experience tells you <em>where someone has been.</em></h1>
+  <div class="bottom"><span>01 / 04</span><span class="arr">→</span></div>
+</section>
+
+<!-- 02 · cream -->
+<section class="slide" id="s2">
+  <div class="topo" style="background-size:1600px; background-position:330px -560px; -webkit-mask-image:radial-gradient(ellipse 58% 40% at 100% 8%, #000 15%, transparent 85%); mask-image:radial-gradient(ellipse 58% 40% at 100% 8%, #000 15%, transparent 85%);"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <h1>Skills show you <em>what they can do.</em></h1>
+  <div class="bottom"><span>02 / 04</span><span class="arr">→</span></div>
+</section>
+
+<!-- 03 · cream -->
+<section class="slide" id="s3">
+  <div class="topo" style="background-size:1500px; background-position:-630px 300px; -webkit-mask-image:radial-gradient(ellipse 45% 30% at 6% 76%, #000 15%, transparent 80%); mask-image:radial-gradient(ellipse 45% 30% at 6% 76%, #000 15%, transparent 80%);"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <h2>A stronger approach to technical hiring starts with evaluating <em>demonstrated capabilities,</em> not just credentials.</h2>
+  <div class="bottom"><span>03 / 04</span><span class="arr">→</span></div>
+</section>
+
+<!-- 04 · dark -->
+<section class="slide dark end" id="s4">
+  <div class="topo" style="background-size:1600px; background-position:244px 232px; -webkit-mask-image:radial-gradient(ellipse 50% 34% at 90% 74%, #000 15%, transparent 82%); mask-image:radial-gradient(ellipse 50% 34% at 90% 74%, #000 15%, transparent 82%);"></div>
+  <div class="end-wrap"><img class="end-logo" src="../Logo-Light.svg" alt="HackerEarth">
+  <h2><em>Skills Intelligence</em> for Modern Hiring</h2></div>
+  <div class="bottom"><span>04 / 04</span><span>hackerearth.com</span></div>
+</section>
+
+</body>
+</html>
