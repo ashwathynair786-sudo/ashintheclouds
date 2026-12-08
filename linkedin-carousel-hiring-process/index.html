@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiring Process Carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg: #FBF9F3; --bg-dark: #020109; --text: #020109; --text-muted: #545459; --accent: #13255D; --cta: #FF5722; --lime: #C7F252;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d6ce; font-family: var(--body); color: var(--text); padding: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  body.export { padding: 0; gap: 0; background: var(--bg); }
+  @page { size: 1080px 1350px; margin: 0; }
+  @media print { body { padding: 0; gap: 0; } .slide { break-after: page; } }
+
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; padding: 84px 88px 76px; }
+  .slide.dark { background: var(--bg-dark); color: #fff; }
+  .slide > * { position: relative; z-index: 1; }
+  .slide > .bgimg, .slide > .topo { position: absolute; z-index: 0; }
+  .topo { inset: 0; background: url("contour-navy.svg") no-repeat; background-size: 1800px; opacity: 0.3; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 28%); mask-image: linear-gradient(to bottom, #000 0%, transparent 28%); }
+
+  .logo { height: 34px; display: block; align-self: flex-start; }
+  h1, h2 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; color: inherit; text-wrap: balance; }
+  h1 { font-size: 96px; line-height: 1.0; letter-spacing: -2.8px; margin-top: 120px; }
+  h2 { font-size: 72px; line-height: 1.02; letter-spacing: -2px; }
+  h1 em, h2 em { font-style: normal; color: var(--cta); }
+  .lead { font-size: 32px; line-height: 1.42; color: var(--text-muted); margin-top: 32px; max-width: 860px; text-wrap: pretty; }
+  .dark .lead { color: rgba(255,255,255,0.7); }
+
+  .num { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 150px; line-height: 0.8; letter-spacing: -5px; color: var(--cta); display: block; margin: 96px 0 40px; }
+
+  /* Cover image */
+  .cover-img { left: -60px; right: -60px; bottom: 0; height: 760px; background: url("cover-workflow.png") center 62% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 66%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 66%, transparent 92%); }
+
+  /* Product screenshots */
+  .shot { position: absolute; z-index: 1; border-radius: 20px; overflow: hidden; border: 1px solid rgba(2,1,9,0.14); box-shadow: 0 30px 70px -20px rgba(2,1,9,0.35), 0 8px 20px -8px rgba(2,1,9,0.2); background: #111; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+  .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: rgba(2,1,9,0.45); z-index: 2; }
+  .dark .bottom { color: rgba(255,255,255,0.5); }
+  .arr { width: 52px; height: 52px; border-radius: 100px; display: grid; place-items: center; background: var(--cta); color: #fff; font-size: 24px; letter-spacing: 0; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; background: var(--bg-dark); color: #fff; border-radius: 100px; padding: 14px 22px 14px 18px; font-family: var(--mono); font-size: 17px; letter-spacing: 1.8px; }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); }
+</style>
+</head>
+<body>
+
+<!-- 01 · Cover -->
+<section class="slide dark" id="s1">
+  <div class="bgimg cover-img"></div>
+  <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
+  <h1>Building a more effective <em>technical hiring process</em></h1>
+  <p class="lead">From evaluating technical skills to conducting structured interviews.</p>
+  <div class="bottom"><span>01 / 03</span><span class="arr">→</span></div>
+</section>
+
+<!-- 02 · Define the requirements -->
+<section class="slide" id="s2">
+  <div class="topo" style="background-position:-300px -500px;"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <span class="num">01</span>
+  <h2>Start with role-specific skills</h2>
+  <p class="lead">Identify the technical competencies, problem-solving abilities, and expectations required for the position.</p>
+  <div class="shot" style="left:88px; top:740px; width:1100px; height:420px;"><img src="img-main.webp" alt=""></div>
+  <div class="bottom"><span>02 / 03</span><span class="arr">→</span></div>
+</section>
+
+<!-- 03 · Assess technical capabilities -->
+<section class="slide" id="s3">
+  <div class="topo" style="background-position:-700px -300px;"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <span class="num">02</span>
+  <h2>Evaluate practical skills</h2>
+  <p class="lead">Use relevant coding assessments to understand how candidates apply their technical knowledge.</p>
+  <div class="shot" style="left:88px; top:740px; width:640px; height:420px;"><img src="img-realwork.webp" alt=""></div>
+  <div class="shot" style="left:600px; top:800px; width:420px; height:360px; z-index:2;"><img src="img-ai-skills.webp" alt="" style="object-position: 30% top;"></div>
+  <div class="bottom"><span class="pill"><i></i>HackerEarth Assessments</span><span>03 / 03</span></div>
+</section>
+
+</body>
+</html>
