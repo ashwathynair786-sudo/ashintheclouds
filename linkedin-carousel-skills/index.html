@@ -19,9 +19,9 @@
 
   .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; padding: 84px 88px 76px; }
   .slide.dark { background: var(--bg-dark); color: #fff; }
-  .topo { position: absolute; inset: 0; background-repeat: no-repeat; pointer-events: none; z-index: 0; }
-  .slide:not(.dark) .topo { background-image: url("contour-navy.svg"); opacity: 0.42; }
-  .slide.dark .topo { background-image: url("contour-white.svg"); opacity: 0.36; }
+  .topo { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 1800px; pointer-events: none; z-index: 0; -webkit-mask-image: radial-gradient(ellipse 62% 30% at 40% 48%, transparent 20%, #000 100%); mask-image: radial-gradient(ellipse 62% 30% at 40% 48%, transparent 20%, #000 100%); }
+  .slide:not(.dark) .topo { background-image: url("contour-navy.svg"); opacity: 0.34; }
+  .slide.dark .topo { background-image: url("contour-white.svg"); opacity: 0.22; }
   .slide > *:not(.topo) { position: relative; z-index: 1; }
 
   .logo { height: 34px; display: block; align-self: flex-start; }
@@ -46,7 +46,7 @@
 
 <!-- 01 · dark -->
 <section class="slide dark" id="s1">
-  <div class="topo" style="background-size:1700px; background-position:218px 184px; -webkit-mask-image:radial-gradient(ellipse 55% 36% at 92% 74%, #000 15%, transparent 82%); mask-image:radial-gradient(ellipse 55% 36% at 92% 74%, #000 15%, transparent 82%);"></div>
+  <div class="topo" style="background-position:-200px -120px;"></div>
   <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
   <h1>Experience tells you <em>where someone has been.</em></h1>
   <div class="bottom"><span>01 / 04</span><span class="arr">→</span></div>
@@ -54,7 +54,7 @@
 
 <!-- 02 · cream -->
 <section class="slide" id="s2">
-  <div class="topo" style="background-size:1600px; background-position:330px -560px; -webkit-mask-image:radial-gradient(ellipse 58% 40% at 100% 8%, #000 15%, transparent 85%); mask-image:radial-gradient(ellipse 58% 40% at 100% 8%, #000 15%, transparent 85%);"></div>
+  <div class="topo" style="background-position:-700px -300px;"></div>
   <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
   <h1>Skills show you <em>what they can do.</em></h1>
   <div class="bottom"><span>02 / 04</span><span class="arr">→</span></div>
@@ -62,7 +62,7 @@
 
 <!-- 03 · cream -->
 <section class="slide" id="s3">
-  <div class="topo" style="background-size:1500px; background-position:-630px 300px; -webkit-mask-image:radial-gradient(ellipse 45% 30% at 6% 76%, #000 15%, transparent 80%); mask-image:radial-gradient(ellipse 45% 30% at 6% 76%, #000 15%, transparent 80%);"></div>
+  <div class="topo" style="background-position:-120px -700px;"></div>
   <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
   <h2>A stronger approach to technical hiring starts with evaluating <em>demonstrated capabilities,</em> not just credentials.</h2>
   <div class="bottom"><span>03 / 04</span><span class="arr">→</span></div>
@@ -70,7 +70,7 @@
 
 <!-- 04 · dark -->
 <section class="slide dark end" id="s4">
-  <div class="topo" style="background-size:1600px; background-position:244px 232px; -webkit-mask-image:radial-gradient(ellipse 50% 34% at 90% 74%, #000 15%, transparent 82%); mask-image:radial-gradient(ellipse 50% 34% at 90% 74%, #000 15%, transparent 82%);"></div>
+  <div class="topo" style="background-position:-600px -500px;"></div>
   <div class="end-wrap"><img class="end-logo" src="../Logo-Light.svg" alt="HackerEarth">
   <h2><em>Skills Intelligence</em> for Modern Hiring</h2></div>
   <div class="bottom"><span>04 / 04</span><span>hackerearth.com</span></div>
