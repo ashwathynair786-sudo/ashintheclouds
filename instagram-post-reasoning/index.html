@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning Interview Post</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg-dark: #020109; --cta: #FF5722; --lime: #C7F252;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-dark); }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg-dark); color: #fff; font-family: var(--body); display: flex; flex-direction: column; padding: 84px 88px 76px; }
+  .photo { position: absolute; left: 0; bottom: 0; width: 1080px; height: 600px; background: url("coders.jpg") center 40% / cover no-repeat; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #020109 0%, rgba(2,1,9,0.55) 18%, rgba(2,1,9,0) 40%, rgba(2,1,9,0) 64%, rgba(2,1,9,0.9) 86%, #020109 96%); }
+  .post > *:not(.photo) { position: relative; z-index: 1; }
+  .logo { height: 34px; display: block; align-self: flex-start; }
+  h1 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 76px; line-height: 1.02; letter-spacing: -2px; margin-top: 72px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--cta); }
+  .body { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; max-width: 880px; }
+  .body p { font-size: 27px; line-height: 1.42; color: rgba(255,255,255,0.7); text-wrap: pretty; }
+  .body p strong { color: #fff; font-weight: 500; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 17px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .pill { display: inline-flex; align-items: center; gap: 12px; background: rgba(2,1,9,0.6); border: 1px solid rgba(255,255,255,0.18); color: #fff; border-radius: 100px; padding: 14px 22px 14px 18px; }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); }
+</style>
+</head>
+<body>
+<section class="post" id="post">
+  <div class="photo"></div>
+  <img class="logo" src="../Logo-Light.svg" alt="hackerearth">
+  <h1>Don’t just evaluate what candidates remember. <em>Evaluate how they reason.</em></h1>
+  <div class="body">
+    <p>A strong technical interview should go beyond rehearsed answers.</p>
+    <p>It should help hiring teams understand how candidates approach questions, explain their thinking and demonstrate their technical knowledge.</p>
+    <p><strong>HackerEarth OnScreen uses structured, AI-powered technical interviews designed to evaluate reasoning, not just recall.</strong></p>
+  </div>
+  <div class="foot"><span class="pill"><i></i>HackerEarth OnScreen</span><span>hackerearth.com</span></div>
+</section>
+</body>
+</html>
