@@ -45,7 +45,7 @@
   .pair .gap { display: grid; grid-template-columns: 150px 1fr; column-gap: 24px; padding: 52px 0; border-bottom: 1px solid rgba(2,1,9,0.12); }
   .pair .gap:first-child { border-top: 1px solid rgba(2,1,9,0.12); }
   .pair .n { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 96px; line-height: 0.85; letter-spacing: -3px; color: var(--cta); }
-  .pair .lead { margin-top: 20px; font-size: 30px; }
+  .pair .lead { margin-top: 20px; font-size: 32px; color: #3A3A40; }
 
   .bottom { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: rgba(2,1,9,0.45); }
   .dark .bottom { color: rgba(255,255,255,0.45); }
@@ -105,7 +105,7 @@
 
 <!-- 05 · cream, two gaps -->
 <section class="slide" id="s5">
-  <div class="topo" style="background-position:-400px -200px;"></div>
+  <div class="topo" style="background-position:-400px -200px; -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 14%, transparent 25%, transparent 78%, #000 90%); mask-image:linear-gradient(to bottom, #000 0%, #000 14%, transparent 25%, transparent 78%, #000 90%);"></div>
   <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
   <div class="main pair">
     <div class="gap"><span class="n">04</span><div><h3>Subjective interview decisions</h3><p class="lead">Without structured evaluation frameworks, individual impressions can influence hiring outcomes.</p></div></div>
