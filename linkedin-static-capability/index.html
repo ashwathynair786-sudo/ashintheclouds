@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Capability Post</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("../Geist-Medium.ttf"); font-weight: 500; }
+  :root { --bg: #FBF9F3; --text: #020109; --text-muted: #545459; --accent: #13255D; --cta: #FF5722;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Geist", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--body); display: flex; flex-direction: column; padding: 84px 88px 76px; }
+  .topo { position: absolute; inset: 0; background: url("contour-navy.svg") no-repeat; background-size: 1800px; background-position: -500px -420px; opacity: 0.32;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 30%); mask-image: linear-gradient(to left, #000 0%, transparent 30%); }
+  .post > *:not(.topo) { position: relative; z-index: 1; }
+  .logo { height: 34px; display: block; align-self: flex-start; }
+  h1 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 96; font-size: 76px; line-height: 1.02; letter-spacing: -2px; margin-top: 120px; text-wrap: balance; max-width: 880px; }
+  h1 em { font-style: normal; color: var(--cta); }
+  .label { font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-top: 64px; }
+  .list { margin-top: 20px; border-top: 1px solid rgba(2,1,9,0.12); max-width: 760px; }
+  .list div { display: flex; align-items: baseline; gap: 28px; padding: 26px 0; border-bottom: 1px solid rgba(2,1,9,0.12); }
+  .list .n { font-family: var(--mono); font-size: 18px; letter-spacing: 1.5px; color: var(--cta); }
+  .list p { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 48; font-size: 38px; line-height: 1.1; letter-spacing: -0.5px; }
+  .close { margin-top: 44px; font-size: 30px; line-height: 1.4; color: var(--text-muted); }
+  .close strong { color: var(--text); font-weight: 500; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: rgba(2,1,9,0.5); }
+</style>
+</head>
+<body>
+<section class="post" id="post">
+  <div class="topo"></div>
+  <img class="logo" src="../Logo Dark.svg" alt="hackerearth">
+  <h1>Technical knowledge is just <em>one part</em> of technical capability.</h1>
+  <p class="label">A well-rounded evaluation should consider</p>
+  <div class="list">
+    <div><span class="n">01</span><p>Problem-solving ability</p></div>
+    <div><span class="n">02</span><p>Practical application</p></div>
+    <div><span class="n">03</span><p>Code quality</p></div>
+    <div><span class="n">04</span><p>Technical reasoning</p></div>
+    <div><span class="n">05</span><p>Communication</p></div>
+  </div>
+  <p class="close"><strong>Evaluate the skills that matter for the role.</strong></p>
+  <div class="foot"><span>Skills Intelligence</span><span>hackerearth.com</span></div>
+</section>
+</body>
+</html>
