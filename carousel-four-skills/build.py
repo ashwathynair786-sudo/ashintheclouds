@@ -12,18 +12,17 @@ def progress(active):
 
 S = []
 
-# 1 — cover, dark with photo
-S.append(f'''<section class="slide dark">
-<div class="photo"></div>
-<div class="inner bottom">
-  <h1 class="h"><span class="pre">Using AI is easy.</span>Working effectively with it <em>takes more.</em></h1>
+# 1 — cover, cream
+S.append(f'''<section class="slide cream">
+<div class="inner">
+  <h1 class="h cover"><span class="pre">Using AI is easy.</span>Working effectively with it <em>takes more.</em></h1>
   <div class="body">
     <p>Getting AI to generate an answer is only the beginning.</p>
     <p>The real value comes from knowing how to approach a problem, guide the tool, review its output and make sure the final result does what it is supposed to do.</p>
     <p class="next">Here are four abilities that make a difference. <span>→</span></p>
   </div>
 </div>
-{footer(1, True)}
+{footer(1, False)}
 </section>''')
 
 def skill_slide(i, num, heading, paras, note, active):

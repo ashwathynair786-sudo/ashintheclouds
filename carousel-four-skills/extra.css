@@ -31,3 +31,7 @@
 .sk h3{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 72;font-size:50px;line-height:1.04;letter-spacing:-1.4px;color:#fff;text-wrap:balance}
 .sk p{margin-top:14px;font-size:28px;line-height:1.42;color:#fff;text-wrap:pretty}
 .closer{margin-top:44px;font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 72;font-size:46px;line-height:1.1;letter-spacing:-1.1px;color:#fff;text-wrap:balance}
+.cream .h .pre{color:rgba(2,1,9,.42)}
+.h.cover{font-size:104px;line-height:.98;letter-spacing:-3.2px}
+.h.cover .pre{font-size:60px;letter-spacing:-1.6px;margin-bottom:22px}
+.cream .body p.next{font-weight:500}
