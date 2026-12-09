@@ -35,3 +35,5 @@
 .h.cover{font-size:104px;line-height:.98;letter-spacing:-3.2px}
 .h.cover .pre{font-size:60px;letter-spacing:-1.6px;margin-bottom:22px}
 .cream .body p.next{font-weight:500}
+.dark .closer{margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14)}
+.slide:not(.dark) .body p:only-child{font-size:34px}

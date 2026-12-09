@@ -4,7 +4,13 @@ REPO = OUT.parent
 src = (REPO / "carousel-future-skills" / "build.py").read_text().split("S = []")[0]
 ns = {"__file__": str(REPO / "carousel-future-skills" / "build.py")}
 exec(src, ns)
-footer = ns["footer"]
+wm_dark, wm_light = ns["wm_dark"], ns["wm_light"]
+TOTAL = 5
+def footer(i, dark, last=False):
+    wm = wm_light if dark else wm_dark
+    right = '<span class="swipe">Save for later</span>' if last else '<span class="swipe">Swipe <span class="arr">→</span></span>'
+    return f'<footer><div class="wm">{wm}</div><div class="fr"><span class="pg">0{i} / 0{TOTAL}</span>{right}</div></footer>'
+
 
 def progress(active):
     segs = "".join(f'<span class="seg{" on" if i in active else ""}"><b>0{i+1}</b></span>' for i in range(4))
@@ -33,7 +39,7 @@ def skill_slide(i, num, heading, paras, note, active):
   <div class="num">0{num}</div>
   <h2 class="h">{heading}</h2>
   <div class="body">{ps}</div>
-  <div class="note"><p>{note}</p></div>
+  {f'<div class="note"><p>{note}</p></div>' if note else ''}
 </div>
 {footer(i, False)}
 </section>'''
@@ -47,17 +53,20 @@ S.append(skill_slide(3, 2, "Guide AI instead of accepting its first response.",
     ["AI may not get everything right on the first attempt."],
     "Knowing how to refine instructions, provide additional context and redirect the tool when it goes off track can make a real difference to the outcome.", {1}))
 
-# 4 — dark, skills 3 + 4 and closing line
+S.append(skill_slide(4, 3, "Question the output.",
+    [],
+    "Review the information, check for errors and make sure the work meets the original requirements.", {2}))
+
+# 5 — dark, skill 4 + closing line
 S.append(f'''<section class="slide dark">
 <div class="inner">
-  {progress({2,3})}
-  <div class="pair">
-    <div class="sk"><span class="snum">03</span><div><h3>Question the output.</h3><p>Review the information, check for errors and make sure the work meets the original requirements.</p></div></div>
-    <div class="sk"><span class="snum">04</span><div><h3>Take responsibility for the result.</h3><p>AI can help produce the result, but people still need to decide whether it's accurate, useful and ready to use.</p></div></div>
-  </div>
+  {progress({3})}
+  <div class="num">04</div>
+  <h2 class="h">Take responsibility for the result.</h2>
+  <div class="body"><p>AI can help produce the result, but people still need to decide whether it's accurate, useful and ready to use.</p></div>
   <p class="closer">AI fluency is about making AI work better through <em>human thinking and judgment.</em></p>
 </div>
-{footer(4, True, last=True)}
+{footer(5, True, last=True)}
 </section>''')
 
 CSS = (REPO / "carousel-ai-agent" / "style.css").read_text()
