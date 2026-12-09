@@ -37,3 +37,4 @@
 .cream .body p.next{font-weight:500}
 .dark .closer{margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14)}
 .slide:not(.dark) .body p:only-child{font-size:34px}
+.cream .closer{color:var(--ink);margin-top:48px;padding-top:40px;border-top:1px solid rgba(2,1,9,.12)}

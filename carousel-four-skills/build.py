@@ -57,8 +57,8 @@ S.append(skill_slide(4, 3, "Question the output.",
     [],
     "Review the information, check for errors and make sure the work meets the original requirements.", {2}))
 
-# 5 — dark, skill 4 + closing line
-S.append(f'''<section class="slide dark">
+# 5 — cream, skill 4 + closing line
+S.append(f'''<section class="slide cream">
 <div class="inner">
   {progress({3})}
   <div class="num">04</div>
@@ -66,7 +66,7 @@ S.append(f'''<section class="slide dark">
   <div class="body"><p>AI can help produce the result, but people still need to decide whether it's accurate, useful and ready to use.</p></div>
   <p class="closer">AI fluency is about making AI work better through <em>human thinking and judgment.</em></p>
 </div>
-{footer(5, True, last=True)}
+{footer(5, False, last=True)}
 </section>''')
 
 CSS = (REPO / "carousel-ai-agent" / "style.css").read_text()
