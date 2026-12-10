@@ -125,11 +125,40 @@ def load(name):
     return Image.open(os.path.join(SRC, name)).convert("RGB")
 
 
+def fit_extend(img, W, H, fy=0.0, z=1.0, zoom=1.0):
+    """Show the whole look: scale so image height = H*z, extend the plain studio backdrop
+    sideways (stretched + blurred edge columns, feathered seam) instead of cropping the outfit."""
+    iw, ih = img.size
+    s = H * z / ih * zoom
+    nw, nh = int(iw * s + .5), int(ih * s + .5)
+    im = img.resize((nw, nh), Image.LANCZOS)
+    if nw < W:
+        pad = (W - nw) // 2 + 2
+        L = im.crop((0, 0, 6, nh)).resize((pad + 60, nh), Image.BILINEAR).filter(ImageFilter.GaussianBlur(18))
+        R = im.crop((nw - 6, 0, nw, nh)).resize((pad + 60, nh), Image.BILINEAR).filter(ImageFilter.GaussianBlur(18))
+        bg = Image.new("RGB", (W, nh))
+        bg.paste(L, (0, 0)); bg.paste(R, (W - pad - 60, 0))
+        mask = Image.new("L", (nw, 1), 255)
+        for x in range(60):
+            v = int(255 * x / 60); mask.putpixel((x, 0), v); mask.putpixel((nw - 1 - x, 0), v)
+        bg.paste(im, ((W - nw) // 2, 0), mask.resize((nw, nh)))
+        im, nw = bg, W
+    x = (nw - W) // 2
+    y = int((nh - H) * fy)
+    return im.crop((x, y, x + W, y + H))
+
+
+def place(spec, W, H, zoom=1.0):
+    name, fx, fy = spec[:3]
+    if len(spec) > 3:
+        return fit_extend(load(name), W, H, fy, spec[3], zoom)
+    return cover(load(name), W, H, fx, fy, zoom)
+
+
 # ---------- templates ----------
 def t_overlay(ad, fmt, img_spec, text_alpha=1.0, zoom=1.0):
     W, H = SIZES[fmt]
-    name, fx, fy = img_spec
-    base = cover(load(name), W, H, fx, fy, zoom).convert("RGBA")
+    base = place(img_spec, W, H, zoom).convert("RGBA")
     scale = {"1x1": 0.9, "4x5": 1.2, "9x16": 1.22}[fmt]
     lines = ad["lines"]
     th = measure(W, lines, scale)
@@ -151,8 +180,7 @@ def t_split(ad, fmt, img_spec, inset_spec, text_alpha=1.0, zoom=1.0):
         return t_framed(ad, fmt, img_spec, inset_spec, text_alpha, zoom)
     canvas = Image.new("RGB", (W, H), (250, 247, 242))
     pw = int(W * 0.44)
-    name, fx, fy = img_spec
-    canvas.paste(cover(load(name), W - pw, H, fx, fy, zoom), (pw, 0))
+    canvas.paste(place(img_spec, W - pw, H, zoom), (pw, 0))
     iname, ifx, ify = inset_spec
     iw = int(W * 0.40); ih = int(iw * 1.3)
     border = int(W * 0.012)
@@ -176,8 +204,7 @@ def t_split(ad, fmt, img_spec, inset_spec, text_alpha=1.0, zoom=1.0):
 def t_framed(ad, fmt, bg_spec, inset_spec, text_alpha=1.0, zoom=1.0):
     """Ref-4 9:16 style: detail shot full-bleed, full-look inset with thin cream frame, text below."""
     W, H = SIZES[fmt]
-    name, fx, fy = bg_spec
-    base = cover(load(name), W, H, fx, fy, zoom).convert("RGBA")
+    base = place(bg_spec, W, H, zoom).convert("RGBA")
     base.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 60)))
     iname, ifx, ify = inset_spec
     iw = int(W * 0.58); ih = int(iw * 1.32)
@@ -204,58 +231,58 @@ TEMPLATES = {"overlay": t_overlay, "split": t_split, "framed": t_framed}
 # ---------- the 10 ads ----------
 # per format: (template, image spec, optional second image spec); image spec = (file, fx, fy)
 ADS = [
-    dict(id="01", product="Black embroidered saree", copy="Last Chance Before the New Year", offer="WINTER25",
+    dict(id="01", product="Black Georgette Saree with Gold Motifs", copy="Last Chance Before the New Year", offer="WINTER25",
          lines=[("kicker", "LAST CHANCE"), ("head_m", "Before the New Year"), ("code", f"25% OFF · CODE {CODE}")],
-         fmts={"1x1": ("overlay", ("dec02__AGAPI_-_1823.jpg", .5, .12)),
-               "4x5": ("overlay", ("dec02__AGAPI_-_1823.jpg", .5, .2)),
+         fmts={"1x1": ("overlay", ("dec02__AGAPI_-_1809.jpg", .5, .02, 1.04)),
+               "4x5": ("overlay", ("dec02__AGAPI_-_1809.jpg", .5, .02, 1.04)),
                "9x16": ("overlay", ("dec02__AGAPI_-_1809.jpg", .5, .2))}),
-    dict(id="02", product="Pistachio scalloped saree", copy="Now or Never: 25% Off Sitewide", offer="25% OFF",
+    dict(id="02", product="Dusty Green Mul Chanderi Saree", copy="Now or Never: 25% Off Sitewide", offer="25% OFF",
          lines=[("kicker", "NOW OR NEVER"), ("head", "25% OFF"), ("sub", "SITEWIDE")],
-         fmts={"1x1": ("overlay", ("nov10__AGAPI_-_1695.jpg", .5, .1)),
-               "4x5": ("overlay", ("nov10__AGAPI_-_1695.jpg", .5, .15)),
+         fmts={"1x1": ("overlay", ("nov10__AGAPI_-_1691.jpg", .5, .02, 1.04)),
+               "4x5": ("overlay", ("nov10__AGAPI_-_1691.jpg", .5, .02, 1.04)),
                "9x16": ("overlay", ("nov10__AGAPI_-_1691.jpg", .5, .25))}),
-    dict(id="03", product="Sea-green embroidered kurta set", copy="Dress for Every Celebration", offer="WINTER25",
+    dict(id="03", product="Teal Green Chiffon Embroidered Kurti Set", copy="Dress for Every Celebration", offer="WINTER25",
          lines=[("kicker_sans", "DRESS FOR"), ("head_m", "Every Celebration"), ("code", f"25% OFF WITH CODE {CODE}")],
-         fmts={"1x1": ("overlay", ("nov15__AGAPI_-_2353.jpg", .5, .1)),
-               "4x5": ("overlay", ("nov15__AGAPI_-_2353.jpg", .5, .2)),
+         fmts={"1x1": ("overlay", ("nov15__AGAPI_-_2344.jpg", .5, .02, 1.04)),
+               "4x5": ("overlay", ("nov15__AGAPI_-_2344.jpg", .5, .02, 1.04)),
                "9x16": ("framed", ("nov15__AGAPI_-_2347.jpg", .5, .4), ("nov15__AGAPI_-_2344.jpg", .5, .3))}),
-    dict(id="04", product="Royal blue silk saree", copy="Your Holiday Look, 25% Off", offer="25% OFF",
+    dict(id="04", product="Neel Blue Full-Sleeve Blouse Saree", copy="Your Holiday Look, 25% Off", offer="25% OFF",
          lines=[("kicker", "YOUR HOLIDAY LOOK"), ("head", "25% OFF"), ("sub", "EVERYTHING")],
-         fmts={"1x1": ("overlay", ("nov19__AGAPI_-_681.jpg", .5, .12)),
-               "4x5": ("overlay", ("nov19__AGAPI_-_681.jpg", .5, .2)),
+         fmts={"1x1": ("overlay", ("nov19__AGAPI_-_659.jpg", .5, .02, 1.04)),
+               "4x5": ("overlay", ("nov19__AGAPI_-_659.jpg", .5, .02, 1.04)),
                "9x16": ("overlay", ("nov19__AGAPI_-_659.jpg", .5, .3))}),
-    dict(id="05", product="Lime hand-embroidered sharara set", copy="Ready to Ship from Dallas", offer="WINTER25",
+    dict(id="05", product="Pista Green Silk Sharara Suit", copy="Ready to Ship from Dallas", offer="WINTER25",
          lines=[("kicker", "READY TO SHIP"), ("head_m", "from Dallas"), ("code", f"25% OFF · CODE {CODE}")],
-         fmts={"1x1": ("overlay", ("nov28__AGAPI_-_2160.jpg", .5, .17)),
-               "4x5": ("overlay", ("nov28__AGAPI_-_2168.jpg", .5, 0)),
+         fmts={"1x1": ("overlay", ("nov28__AGAPI_-_2160.jpg", .5, .02, 1.04)),
+               "4x5": ("overlay", ("nov28__AGAPI_-_2160.jpg", .5, .02, 1.04)),
                "9x16": ("overlay", ("nov28__AGAPI_-_2160.jpg", .5, .3))}),
-    dict(id="06", product="Blush organza kurta set", copy="Once It's Gone, It's Gone", offer="25% OFF",
+    dict(id="06", product="Lavender Crepe & Sufi Silk Fusion Kurti Suit", copy="Once It's Gone, It's Gone", offer="25% OFF",
          lines=[("head_m", "Once It's Gone,\nIt's Gone"), ("sub", "25% OFF EVERYTHING")],
          split_lines=[("head_m", "Once It's Gone,\nIt's Gone"), ("sub", "25% OFF EVERYTHING")],
-         fmts={"1x1": ("split", ("oct06__Untitled_design_-_3.jpg", .5, .2), ("oct06__Untitled_design_-_2.jpg", .5, .1)),
-               "4x5": ("split", ("oct06__Untitled_design_-_3.jpg", .5, .2), ("oct06__Untitled_design_-_2.jpg", .5, .1)),
+         fmts={"1x1": ("split", ("oct06__Untitled_design_-_3.jpg", .5, .2), ("oct06__Untitled_design_-_2.jpg", .5, 0)),
+               "4x5": ("split", ("oct06__Untitled_design_-_3.jpg", .5, .2), ("oct06__Untitled_design_-_2.jpg", .5, 0)),
                "9x16": ("overlay", ("oct06__Untitled_design_-_3.jpg", .5, .3))}),
-    dict(id="07", product="Rose pink lehenga set", copy="Wedding Season Ready. 25% Off.", offer="25% OFF",
+    dict(id="07", product="Pink Chiffon Handwork Lehenga", copy="Wedding Season Ready. 25% Off.", offer="25% OFF",
          lines=[("kicker", "WEDDING SEASON READY"), ("pct", "")],
-         fmts={"1x1": ("overlay", ("oct09__Untitled_design_-_3.jpg", .5, .1)),
-               "4x5": ("overlay", ("oct09__Untitled_design_-_3.jpg", .5, .15)),
+         fmts={"1x1": ("overlay", ("oct09__Untitled_design_-_1.jpg", .5, .02, 1.04)),
+               "4x5": ("overlay", ("oct09__Untitled_design_-_1.jpg", .5, .02, 1.04)),
                "9x16": ("overlay", ("oct09__Untitled_design_-_1.jpg", .5, .3))}),
-    dict(id="08", product="Rose & ivory sarees (duo)", copy="The Celebration Edit. 25% Off Everything.", offer="25% OFF",
+    dict(id="08", product="Light Pink Tabby Silk Saree + Off White Silk Saree with Floral Embroidery", copy="The Celebration Edit. 25% Off Everything.", offer="25% OFF",
          lines=[("kicker", "THE CELEBRATION EDIT"), ("head", "25% OFF"), ("sub", "EVERYTHING")],
-         fmts={"1x1": ("overlay", ("oct14__Untitled_design_-_2.jpg", .5, .12)),
-               "4x5": ("overlay", ("oct14__Untitled_design_-_2.jpg", .5, .2)),
+         fmts={"1x1": ("overlay", ("oct14__Untitled_design_-_2.jpg", .5, 0, 1.0)),
+               "4x5": ("overlay", ("oct14__Untitled_design_-_2.jpg", .5, 0, 1.0)),
                "9x16": ("overlay", ("oct14__Untitled_design_-_1.jpg", .5, .3))}),
-    dict(id="09", product="Sage tiered sharara set", copy="25% Off. While Stock Lasts.", offer="WINTER25",
+    dict(id="09", product="Mint Shaded Tabby Silk Gharara Suit", copy="25% Off. While Stock Lasts.", offer="WINTER25",
          lines=[("head", "25% OFF"), ("sub", "WHILE STOCK LASTS"), ("code_fill", f"USE CODE {CODE}")],
          split_lines=[("head_m", "25% OFF"), ("sub", "WHILE STOCK LASTS"), ("code", f"CODE {CODE}")],
-         fmts={"1x1": ("split", ("oct17__Untitled_design_-_1.jpg", .5, .2), ("oct17__Untitled_design_-_2.jpg", .5, .12)),
-               "4x5": ("overlay", ("oct17__Untitled_design_-_2.jpg", .5, .15)),
+         fmts={"1x1": ("split", ("oct17__Untitled_design_-_1.jpg", .5, .2), ("oct17__Untitled_design_-_2.jpg", .5, .02)),
+               "4x5": ("overlay", ("oct17__Untitled_design_-_1.jpg", .5, .02, 1.04)),
                "9x16": ("overlay", ("oct17__Untitled_design_-_1.jpg", .5, .3))}),
-    dict(id="10", product="Lavender yoke anarkali set", copy="Tap to Shop. 25% Off Today.", offer="WINTER25",
+    dict(id="10", product="Powder Blue Kurti Suit", copy="Tap to Shop. 25% Off Today.", offer="WINTER25",
          lines=[("kicker", "TAP TO SHOP"), ("head_m", "25% Off Today"), ("code_fill", f"CODE {CODE}")],
-         fmts={"1x1": ("overlay", ("oct31__AGAPI_-_2215.jpg", .5, .12)),
-               "4x5": ("overlay", ("oct31__AGAPI_-_2215.jpg", .5, .2)),
-               "9x16": ("framed", ("oct31__AGAPI_-_2216.jpg", .5, .3), ("oct31__AGAPI_-_2215.jpg", .5, .3))}),
+         fmts={"1x1": ("overlay", ("oct31__AGAPI_-_2215.jpg", .5, .02, 1.04)),
+               "4x5": ("overlay", ("oct31__AGAPI_-_2215.jpg", .5, .02, 1.04)),
+               "9x16": ("overlay", ("oct31__AGAPI_-_2215.jpg", .5, .3))}),
 ]
 
 
