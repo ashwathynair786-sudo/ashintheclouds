@@ -38,7 +38,7 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><title>Three Hiring Bo
 <style>
  .slide.bn{{width:{W}px;height:{H}px}}
  .head{{position:absolute;left:80px;right:80px;top:80px;text-align:center}}
- .h{{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;font-size:72px;line-height:1.04;letter-spacing:-2px;color:var(--ink);text-wrap:balance}}
+ .h{{font-family:var(--body);font-weight:600;font-size:60px;line-height:1.04;letter-spacing:-2px;color:var(--ink);text-wrap:balance}}
  .h em{{font-style:normal;color:var(--cta)}}
  .net{{position:absolute;inset:0}}
  .pipe{{fill:rgba(19,37,93,.07);stroke:rgba(19,37,93,.35);stroke-width:2;stroke-linejoin:round}}

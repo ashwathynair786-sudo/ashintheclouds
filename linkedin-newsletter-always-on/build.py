@@ -17,7 +17,7 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><title>Traditional vs 
 <style>
  .slide.ao{{width:{W}px;height:{H}px}}
  .head{{position:absolute;left:80px;right:80px;top:72px;text-align:center}}
- .h{{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;font-size:70px;line-height:1.04;letter-spacing:-2px;color:var(--ink)}}
+ .h{{font-family:var(--body);font-weight:600;font-size:62px;line-height:1.04;letter-spacing:-2px;color:var(--ink)}}
  .h em{{font-style:normal;color:var(--cta)}}
  .panels{{position:absolute;left:80px;right:80px;top:290px;display:grid;grid-template-columns:1fr 1fr;gap:28px}}
  .p{{border-radius:22px;padding:36px 38px 38px;display:flex;flex-direction:column}}
