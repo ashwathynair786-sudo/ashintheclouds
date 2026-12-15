@@ -29,8 +29,6 @@ html = f'''<!doctype html><html><head><meta charset="utf-8"><title>Newsletter Cl
   .url{{font-family:var(--body);font-size:22px;color:var(--muted)}}
 </style></head><body>
 <div class="slide cream cta">
-  {contours(1010, 300)}
-  <div class="fade"></div>
   <div class="inner">
     <div class="kicker">See HackerEarth OnScreen in action</div>
     <div class="h">Look beyond the resume.<em>Evaluate real skills.</em></div>
