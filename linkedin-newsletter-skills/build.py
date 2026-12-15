@@ -44,7 +44,6 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><title>Skills Evaluati
  .lb{{font-family:var(--body);font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.5px;color:var(--accent);margin-top:4px}}
 </style></head><body>
 <div class="slide cream sk">
- <svg class="topo" viewBox="0 0 {W} {H}">{contours(CX,CY,n=6,base=130,step=70)}</svg>
  <div class="head"><div class="h">Five skills that matter<em>beyond the resume</em></div></div>
  <svg class="net" viewBox="0 0 {W} {H}">{edges}{spokes}{dots}</svg>
  <div class="hub"><div class="t">Real<br><span>skills</span></div></div>
