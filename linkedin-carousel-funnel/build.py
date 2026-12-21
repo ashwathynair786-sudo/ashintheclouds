@@ -58,6 +58,7 @@ S.append(f'''<section class="slide cream"><div class="in">
 S.append(f'''<section class="slide navy"><div class="in">
 <h2>Make skills the starting point of <em>technical hiring.</em></h2>
 <p class="body">HackerEarth helps teams evaluate candidates through structured, role&#8209;relevant technical assessments.</p>
+<div class="shot"><img src="score-analytics-crop.png"></div>
 <div class="sig">{"".join(f'<div class="sg"><span class="tk">{TK}</span>{t}</div>' for t in ["Better signals.","More informed shortlists.","Stronger hiring decisions."])}</div>
 <div class="end">Evaluate skills.<br><span>Not just profiles.</span></div>
 </div>{foot(5,True)}</section>''')
