@@ -22,7 +22,8 @@ h1{left:72px;top:146px;white-space:nowrap;font:500 86px/1 BG;letter-spacing:-2.8
 h1 em{font-style:normal;color:#FF5722}
 .q{left:72px;top:694px;width:940px;font:500 54px/1.13 BG;letter-spacing:-1.1px}
 .q b{font-weight:500;color:#C7F252}
-.who{left:72px;bottom:76px}.who p{font:600 34px/1.2 G;letter-spacing:-.5px}.who span{font:400 26px/1.4 G;color:#b9b9c0}
+.pic{left:72px;top:966px;width:226px;height:226px;border:8px solid #fff;object-fit:cover;object-position:50% 12%;transform:rotate(1.6deg)}
+.who{left:72px;bottom:62px}.who p{font:600 34px/1.2 G;letter-spacing:-.5px}.who span{font:400 26px/1.4 G;color:#b9b9c0}
 .clip{right:62px;bottom:62px;width:580px;transform:rotate(-1.8deg);filter:drop-shadow(0 10px 12px #000)}
 .clip div{background:#fff;color:#231f20;padding:24px 30px 34px;clip-path:polygon(0 0,100% 0,${torn})}
 .clip small{display:block;font:500 21px/1 G;color:#545459;margin-bottom:12px}
@@ -40,7 +41,7 @@ h1 em{font-style:normal;color:#FF5722}
 <img class=logo src="../Logo Dark.svg">
 <h1>What if hiring focused<br>on what candidates can<br><em>actually do,</em> rather than<br>what their CV says?</h1>
 <div class=q>“AI would outperform humans<br>almost all the time because it’s<br>judging <b>the actual work</b> instead<br>of guessing from a CV.”</div>
-<div class=who><p>Vikas Aditya</p><span>CEO, HackerEarth</span></div>
+<img class=pic src="vikas.webp"><div class=who><p>Vikas Aditya</p><span>CEO, HackerEarth</span></div>
 <div class=clip><div><small>Featured in</small><img src="forbes-logo.webp"><h2>Human Judgment In AI: The Governance<br>Questions Leaders Should Ask</h2><p>By Heather Wishart-Smith · December 21, 2026</p></div></div>`;
 (async()=>{const h=path.join(__dirname,'post.html');fs.writeFileSync(h,html);const b=await chromium.launch();
 const p=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:2});await p.goto('file://'+h);await p.evaluate(()=>document.fonts.ready);
