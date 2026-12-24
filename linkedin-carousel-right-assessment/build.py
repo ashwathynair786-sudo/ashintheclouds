@@ -5,12 +5,23 @@ def foot(i):
 I=lambda d,w=1.8:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
 TK=I('<path d="M6 12.5l4 4 8-9"/>',2.4)
 S=[]
-# 1 target with a miss
-rings="".join(f'<circle cx="300" cy="300" r="{r}" class="rg{" o" if k%2==0 else ""}"/>' for k,r in enumerate([270,210,150,90]))
-target=f'''<svg class="target" viewBox="0 0 900 600">
-<g transform="translate(150,0)">{rings}<circle cx="300" cy="300" r="34" class="bull"/>
-<path class="dart" d="M690 120 L560 205"/><circle cx="556" cy="208" r="16" class="hit"/>
-<circle cx="556" cy="208" r="32" class="hit2"/></g></svg>'''
+# 1 magnifier inspecting the wrong candidate
+def av(x,y,cls):
+    return f'<g class="av {cls}"><circle cx="{x}" cy="{y-14}" r="16"/><path d="M{x-28} {y+30} a28 26 0 0 1 56 0 z"/></g>'
+avs=[]
+for r in range(4):
+    for c in range(7):
+        x=90+c*120; y=80+r*125
+        cls="right" if (c,r)==(5,2) else ("look" if (c,r)==(1,1) else "")
+        avs.append(av(x,y,cls))
+LX,LY=210,205
+target=f'''<svg class="target" viewBox="0 0 900 560">
+<circle cx="{LX}" cy="{LY}" r="98" class="lensbg"/>
+{"".join(avs)}
+<circle cx="690" cy="330" r="56" class="ring"/>
+<circle cx="{LX}" cy="{LY}" r="98" class="lens"/>
+<path d="M{LX+70} {LY+70} L{LX+150} {LY+150}" class="handle"/>
+</svg>'''
 S.append(f'''<section class="slide cream"><div class="in">
 <h1>The right candidate can be missed by<br><em>the wrong assessment.</em></h1>
 {target}
@@ -46,6 +57,7 @@ S.append(f'''<section class="slide navy"><div class="in">
 <h2>Give every role a more relevant way to <em>demonstrate skills.</em></h2>
 <p class="body">HackerEarth supports technical and non&#8209;technical assessments across a broad skills library.</p>
 <p class="body">Help hiring teams evaluate candidates against the capabilities that matter for each role.</p>
+<div class="shots"><img src="assistive-ai.png"><img class="lt" src="traits-crop.png"></div>
 <div class="end"><div>Right skills.</div><div>Relevant assessments.</div><div class="l">Better evaluation.</div></div>
 </div>{foot(5)}</section>''')
 css=open('extra.css').read()

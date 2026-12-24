@@ -13,10 +13,10 @@ h1 em,h2 em{font-style:normal;color:var(--cta)}
 .kick:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cta)}
 .lead{font-size:36px;line-height:1.32;color:var(--ink);margin:0;max-width:none;text-wrap:pretty}
 .target{width:100%;margin:40px 0 36px}
-.rg{fill:#fff;stroke:rgba(19,37,93,.22);stroke-width:2}.rg.o{fill:rgba(19,37,93,.06)}
-.bull{fill:var(--accent)}
-.dart{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
-.hit{fill:var(--cta)}.hit2{fill:none;stroke:var(--cta);stroke-width:2;stroke-dasharray:4 6}
+.av{fill:rgba(19,37,93,.2)}.av.look{fill:rgba(19,37,93,.55)}.av.right{fill:var(--cta)}
+.ring{fill:none;stroke:var(--cta);stroke-width:2.5;stroke-dasharray:5 7}
+.lensbg{fill:#fff}.lens{fill:rgba(19,37,93,.04);stroke:var(--accent);stroke-width:12}
+.handle{stroke:var(--accent);stroke-width:22;stroke-linecap:round}
 .sub{font-size:30px;line-height:1.38;color:var(--muted);margin-top:24px;text-wrap:pretty}
 .lb{font-size:24px;font-weight:600;color:var(--ink);margin:44px 0 16px}
 .roles{display:flex;flex-direction:column;gap:14px}
@@ -37,7 +37,8 @@ h1 em,h2 em{font-style:normal;color:var(--cta)}
 .tk{flex:none;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--lime);display:grid;place-items:center}.tk svg{width:24px;height:24px}
 .goal{margin-top:44px;font-size:40px;line-height:1.22;letter-spacing:-.8px;color:var(--ink);text-wrap:balance}
 .goal b{font-weight:600;color:var(--cta)}
-.body{font-size:31px;line-height:1.4;color:rgba(255,255,255,.85);margin-top:30px;text-wrap:pretty}
-.body+.body{margin-top:18px}
-.end{margin-top:60px;padding-top:40px;border-top:1px solid rgba(255,255,255,.2);font-size:58px;font-weight:600;line-height:1.1;letter-spacing:-1.8px}
+.body{font-size:28px;line-height:1.38;color:rgba(255,255,255,.85);margin-top:26px;text-wrap:pretty}
+.body+.body{margin-top:12px}
+.end{margin-top:40px;font-size:46px;font-weight:600;line-height:1.1;letter-spacing:-1.8px}
 .end .l{color:var(--lime)}
+.shots{display:flex;gap:18px;margin-top:36px;align-items:stretch}.shots img{height:372px;width:auto;border-radius:16px;display:block;box-shadow:0 18px 44px rgba(0,0,0,.3)}.shots img.lt{background:#fff}
