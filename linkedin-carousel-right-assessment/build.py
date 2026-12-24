@@ -22,9 +22,8 @@ target=f'''<svg class="target" viewBox="0 0 900 560">
 <circle cx="{LX}" cy="{LY}" r="98" class="lens"/>
 <path d="M{LX+70} {LY+70} L{LX+150} {LY+150}" class="handle"/>
 </svg>'''
-S.append(f'''<section class="slide cream"><div class="in">
+S.append(f'''<section class="slide cream s1"><div class="photo"></div><div class="in">
 <h1>The right candidate can be missed by<br><em>the wrong assessment.</em></h1>
-{target}
 <p class="lead">Are your assessments measuring the skills that actually matter for the role?</p>
 </div>{foot(1)}</section>''')
 roles=[("Backend",I('<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>'),"Strong programming and application logic"),
