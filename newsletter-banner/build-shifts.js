@@ -14,23 +14,22 @@ const html=`<!doctype html><meta charset=utf8><style>
 *{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;background:#020109;position:relative;overflow:hidden;color:#fff}body>*{position:absolute}
 .ct{left:420px;top:-330px;width:1700px;height:1691px;fill:none;stroke:rgba(255,255,255,.34);stroke-width:.8}
 .fade{inset:0;background:linear-gradient(90deg,#020109 12%,#020109b8 50%,#02010959 100%)}
-.logo{left:110px;top:80px;height:50px}
-h1{left:106px;top:172px;font:500 104px/1.04 BG;letter-spacing:-3.6px;white-space:nowrap}h1 em{font-style:normal;color:#FF5722}
-main{left:110px;right:122px;top:458px;height:532px;display:grid;grid-template-columns:repeat(3,1fr);gap:52px}
+h1{left:106px;top:84px;font:500 118px/1.04 BG;letter-spacing:-4.1px;white-space:nowrap}h1 em{font-style:normal;color:#FF5722}
+main{left:110px;right:122px;top:408px;height:570px;display:grid;grid-template-columns:repeat(3,1fr);gap:52px}
 section{position:relative}
 .card,.pg{position:absolute;inset:0;border-radius:10px 26px 26px 10px;background:#FBF9F3;color:#020109}
 .pg{background:#cfc9b8;transform:translate(12px,12px)}.p2{background:#e6e1d2;transform:translate(6px,6px)}
-.card{padding:48px 36px 0 84px}
+.card{padding:56px 36px 0 84px}
 .holes{position:absolute;left:28px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-evenly}.holes i{width:18px;height:18px;border-radius:50%;background:#020109}
 .tab{position:absolute;right:44px;top:-42px;width:72px;height:60px;border-radius:12px 12px 0 0;background:#C7F252;color:#020109;font:600 32px/46px BG;text-align:center}
-svg:not(.ct){display:block;width:266px;height:184px;margin-left:-28px;fill:none;stroke:#13255D;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-section:nth-child(1) svg{margin-left:-16px}
-section:nth-child(2) svg{margin-left:-49px}
+svg:not(.ct){display:block;width:292px;height:202px;margin-left:-31px;fill:none;stroke:#13255D;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+section:nth-child(1) svg{margin-left:-18px}
+section:nth-child(2) svg{margin-left:-54px}
 .a{fill:#FF5722;stroke:none}.k{fill:#FBF9F3;stroke:none}.w{stroke:#fff;stroke-width:8}.s{stroke:#FF5722;stroke-width:8}
 h2{font:500 74px/1.02 BG;letter-spacing:-2.6px;margin-top:32px;white-space:nowrap}
 .card p{font:400 31px/1.3 G;letter-spacing:-.3px;color:#4b4b54;margin-top:18px;white-space:nowrap}
 </style><svg class=ct viewBox="0 0 800 796"><path d="${P.join(' ')}"/></svg><div class=fade></div>
-<img class=logo src="../Logo-Light.svg"><h1>Three Shifts That Will Shape<br>Technical Hiring in <em>2027</em></h1><main>${SHIFTS.map(card).join('')}</main>`;
+<h1>Three Shifts That Will Shape<br>Technical Hiring in <em>2027</em></h1><main>${SHIFTS.map(card).join('')}</main>`;
 (async()=>{const h=path.join(__dirname,'s.html');fs.writeFileSync(h,html);const b=await chromium.launch(),p=await b.newPage({viewport:{width:1920,height:1080}});await p.goto('file://'+h);await p.evaluate(()=>document.fonts.ready);
 console.log(await p.evaluate(()=>[...document.querySelectorAll('.card')].map(c=>{const q=c.getBoundingClientRect();return [...c.querySelectorAll('h2,p')].map(e=>{const r=document.createRange();r.selectNodeContents(e);const z=r.getBoundingClientRect();return [Math.round(q.right-z.right),Math.round(q.bottom-z.bottom)]})})));
 await p.screenshot({path:path.join(__dirname,'visual-2-three-shifts.png')});await b.close();fs.unlinkSync(h)})();
